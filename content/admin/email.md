@@ -1,5 +1,6 @@
 ---
 title: Email
+seotitle: Mail server: Exim, Dovecot, Rspamd, DKIM, SPF and DMARC
 description: The mail server, its queue, sending limits and deliverability.
 ---
 

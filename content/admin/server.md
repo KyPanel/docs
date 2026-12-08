@@ -10,7 +10,7 @@ description: Basic setup, settings, services, processes, IPs and the server's he
 - **Contact email** for alerts, and the server's **nameservers**;
 - defaults for new accounts;
 - **root password** of the operating system (**Change Root Password**);
-- **Update Preferences** (KyPanel's channel and automatic updates) and **System Update** (the operating system). See [updates](/updates/).
+- **Updates** (KyPanel's channel and automatic updates) and **System Update** (the operating system). See [updates](/updates/).
 
 ## Server Settings and Tweak Settings
 

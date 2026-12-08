@@ -1,5 +1,6 @@
 ---
 title: Apps
+seotitle: Deploy Laravel, Node.js and Python apps from Git
 description: Deploy Laravel, PHP, Node.js, Python and static sites from Git with no downtime.
 ---
 
@@ -47,7 +48,7 @@ cd $KY_RELEASE_DIRECTORY
 composer install --no-dev --no-interaction --prefer-dist --optimize-autoloader
 
 if [ -f package.json ]; then
-    npm ci || npm install
+    if [ -f package-lock.json ]; then npm ci; else npm install; fi
     npm run build
 fi
 

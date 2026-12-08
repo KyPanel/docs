@@ -1,5 +1,6 @@
 ---
 title: Import tools
+seotitle: Import tools: convert and restore account backups
 description: Convert backups from other panels, restore KyPanel backups and move accounts from another KyPanel.
 ---
 
@@ -25,18 +26,22 @@ A password in a format KyPanel doesn't use is left out, with a note: that login 
 
 | Converter | Files |
 |---|---|
-| cPanel | `cpmove-USER.tar.gz`, `USER.tar.gz`, `backup-DATE_USER.tar.gz` (Backup Wizard), split parts (`.part00001`) |
-| HestiaCP | `USER.DATE_TIME.tar` (Hestia's backups or `v-backup-user`), gzip or zstd |
-| VestaCP | `USER.DATE_TIME.tar` (`v-backup-user`) |
-| Plesk | A subscription's or customer's backup: `pleskbackup --domains-name DOMAIN` or a download from Backup Manager (`.tar`) |
-| DirectAdmin | `user.CREATOR.USER.tar.zst` or `.tar.gz` (Admin Backup/Transfer, Reseller or User backups) |
-| aaPanel | Backup & Restore: `DATE_TIMESTAMP_backup.tar.gz` |
-| CyberPanel | `backup-DOMAIN-DATE.tar.gz` (one website) |
-| Virtualmin | A top-level server with its sub-servers: one file for all of them, or one file per server (`.tar.gz`) |
+| [cPanel](https://kypanel.com/migrate/cpanel/) | `cpmove-USER.tar.gz`, `USER.tar.gz`, `backup-DATE_USER.tar.gz` (Backup Wizard), split parts (`.part00001`) |
+| [HestiaCP](https://kypanel.com/migrate/hestiacp/) | `USER.DATE_TIME.tar` (Hestia's backups or `v-backup-user`), gzip or zstd |
+| [VestaCP](https://kypanel.com/migrate/vestacp/) | `USER.DATE_TIME.tar` (`v-backup-user`) |
+| [Plesk](https://kypanel.com/migrate/plesk/) | A subscription's or customer's backup: `pleskbackup --domains-name DOMAIN` or a download from Backup Manager (`.tar`) |
+| [DirectAdmin](https://kypanel.com/migrate/directadmin/) | `user.CREATOR.USER.tar.zst` or `.tar.gz` (Admin Backup/Transfer, Reseller or User backups) |
+| [aaPanel](https://kypanel.com/migrate/aapanel/) | Backup & Restore: `DATE_TIMESTAMP_backup.tar.gz` |
+| [CyberPanel](https://kypanel.com/migrate/cyberpanel/) | `backup-DOMAIN-DATE.tar.gz` (one website) |
+| [Virtualmin](https://kypanel.com/migrate/virtualmin/) | A top-level server with its sub-servers: one file for all of them, or one file per server (`.tar.gz`) |
 
 Upload the backup, or point to a file on this server (for example one the old server copied to `/home`). The KyPanel backup is written to `/home` as `backup-DATE_USER.tar.gz` and shows up in **Backup Import**.
 
 **Restore after converting** (on by default) imports it right away: the page opens the import's report, and the account is created as soon as the analysis finds no conflict. With a conflict (a username or domain already taken, for example) the import waits for you in the report. Unchecked, the backup just waits in Backup Import.
+
+### From cPanel
+
+As root on the cPanel server, `/scripts/pkgacct USERNAME` writes `/home/cpmove-USERNAME.tar.gz`; a customer can make a full backup in the Backup Wizard instead. The account keeps its username, domains, contact email and package limits, and its password, which cPanel stores in a format KyPanel uses. Files keep their paths, so document roots stay where they were. Not converted: PostgreSQL databases, Mailman lists, Web Disk, calendars and contacts, team users, API tokens, DNSSEC keys, reseller settings and packages, custom virtual host templates, theme customizations and `@reboot` cron jobs; each one is listed in the report.
 
 ### From Hestia
 
@@ -56,7 +61,7 @@ aaPanel has no accounts, so its backup becomes one account: the first website is
 
 ### From CyberPanel
 
-One website becomes one account, its system user the username: its child domains, aliases, databases with their users, email accounts with their mail and passwords, DNS records and Let's Encrypt certificates come along.
+One website becomes one account, its system user the username: its child domains, aliases, databases with their users, email accounts with their mail and passwords, DNS records and Let's Encrypt certificates come along. Email accounts whose domain isn't the website's or one of its child domains are skipped and listed in the report.
 
 ### From Virtualmin
 

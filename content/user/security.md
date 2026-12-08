@@ -1,6 +1,6 @@
 ---
 title: Security
-description: Certificates, SSH, two-factor sign-in, API tokens, blocking visitors and WordPress protection.
+description: Certificates, SSH, two-factor sign-in, API tokens, blocking visitors, WordPress protection and Cloudflare Only.
 ---
 
 ## SSL/TLS Status
@@ -44,3 +44,13 @@ Per site (aliases follow their site):
 - **Hide user list:** visitors can't list the site's usernames through `/wp-json/wp/v2/users` or `?author=1` (bots do this before guessing passwords). Signed-in WordPress users still see it, so the editor keeps working. With "Plain" permalinks, author pages (`?author=N`) stop working for visitors.
 
 Login attempts on every site are also limited per IP by the server, whatever these settings are.
+
+## Cloudflare Only
+
+For sites behind Cloudflare's proxy (orange cloud). When it's on, the account's sites answer only connections that come from Cloudflare. Anyone who reaches the server's IP address directly gets the connection closed, so visitors coming from the internet go through Cloudflare's firewall, rate limits and bot rules.
+
+- It covers every site of the account (addon domains, subdomains, aliases and `www.`). Other accounts on the server aren't affected, and neither are email, FTP, webmail or the panel.
+- The page lists each site name and where its DNS points. A name marked **Straight to the server** skips Cloudflare and stops answering while the option is on: turn on Cloudflare's proxy for it first. Turning the option on with such names asks you to confirm.
+- Certificate renewals keep working. Cloudflare for SaaS custom hostnames work too, as long as they are domains of this account.
+- Sites still get the visitor's real address. In Laravel, use `$request->ip()` and keep the default trusted proxies: trusting every proxy lets visitors set their own address.
+- The list of Cloudflare's addresses is updated by the server every day.

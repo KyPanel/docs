@@ -1,5 +1,6 @@
 ---
 title: Requirements
+seotitle: Server requirements: supported OS, hardware and network
 description: Operating systems, hardware and network a KyPanel server needs.
 ---
 

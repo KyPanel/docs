@@ -1,5 +1,6 @@
 ---
 title: Installation
+seotitle: Install KyPanel on AlmaLinux, Rocky Linux, CloudLinux or Ubuntu
 description: Install KyPanel with one command.
 ---
 

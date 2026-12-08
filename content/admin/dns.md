@@ -1,5 +1,6 @@
 ---
 title: DNS
+seotitle: DNS server: PowerDNS zones, templates and nameservers
 description: Zones, records and zone templates of the server's DNS.
 ---
 

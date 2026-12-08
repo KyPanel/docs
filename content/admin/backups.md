@@ -1,5 +1,6 @@
 ---
 title: Backups
+seotitle: Account backups to S3, SFTP, FTP and Google Drive
 description: Scheduled account backups, destinations and restores.
 ---
 
@@ -34,8 +35,27 @@ Each run backs up one account at a time and records what happened. Runs with pro
 | SFTP | Any server you reach over SSH (password or key). |
 | Rsync over SSH | Only what changed travels; best with incremental backups. |
 | FTP / FTPS | FTP over TLS (explicit or implicit), or plain FTP. |
+| Google Drive | A folder in a Google account's My Drive. One Google account per server. |
 
 **Validate** tests a destination by writing and reading a file. Secrets (keys, passwords) are stored encrypted.
+
+### Google Drive
+
+**Connect Google account** opens my.kypanel.com, which shows the server's name and IP, and then Google's sign-in.
+On Google's page, tick the box that lets KyPanel see the files it creates: that's the only Drive access it asks for.
+Back in the panel, check the account shown and save.
+
+- Backups go to `KyPanel/<server name>` in My Drive unless you choose another folder. You can see and download them
+  at drive.google.com like any other file.
+- The connection stays on your server: the access to Drive is tied to a key only this server has. Each hour the
+  server renews it through license.kypanel.com, which adds KyPanel's Google credentials and keeps nothing. The
+  backups themselves go straight from your server to Google.
+- To switch Google accounts, remove the destination and add it again with the other account. Removing it doesn't
+  touch the backups already in Drive and doesn't sign other servers out.
+- Every server connected to the same Google account can see and remove the backups the others made there. Use one
+  Google account per server when you can.
+- To restore on a new server, download the account's backup from drive.google.com and bring it in with
+  **Backup Import › Upload a backup**.
 
 ## Restore
 

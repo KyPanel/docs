@@ -1,5 +1,6 @@
 ---
 title: Using the API
+seotitle: REST API: tokens, errors and background jobs
 description: Authentication, tokens, errors, jobs and conventions of the KyPanel API.
 ---
 

@@ -1,5 +1,6 @@
 ---
 title: Isolation and security model
+seotitle: Account isolation: SELinux and cgroups v2 limits
 description: How accounts are kept apart and how the panel protects the server.
 ---
 
@@ -11,7 +12,8 @@ Each hosting account is a separate Linux user. Everything it runs runs as that u
 - **Files:** other accounts can't list or read a home folder; the web server only reaches what it serves.
 - **Resource limits:** a cgroup (v2) per account caps CPU, memory, disk I/O, processes and concurrent web requests, as set by the package. A runaway site slows only itself; the times it hits a limit are recorded as **faults** (Resource Usage).
 - **Disk quota:** filesystem quotas per user (files, mail and databases count).
-- **Jailed shell:** accounts with a jailed shell (SSH, terminal, cron) see their own home and a minimal system, not other users or the server's configuration.
+- **Filesystem:** the account's PHP, CGI, apps, deploys and cron jobs run in a filesystem of their own: `/home` holds only the account's home, `/etc` only what programs need (libraries, certificates, DNS, time zones, PHP's configuration), and the user list only root and the account. `/usr` is read-only.
+- **Jailed shell:** accounts with a jailed shell (SSH, terminal) get the same view: their own home and a minimal system, not other users or the server's configuration.
 - **Databases:** names and users are prefixed with the username; the panel never lets an account touch another's prefix.
 - **Mail:** sending limits per account and hour, with automatic holds on bulk sending.
 
@@ -19,7 +21,7 @@ Each hosting account is a separate Linux user. Everything it runs runs as that u
 
 On AlmaLinux, Rocky and CloudLinux, SELinux stays **enforcing**. KyPanel installs its own policy modules for what it adds (per-account PHP pools, the jailed shell, CGI, the browser terminal), so nothing needs to run unconfined. On Ubuntu, AppArmor's default profiles apply.
 
-The system's crypto policy stays at its default. The one exception is the accounts' own code (PHP, apps, cron, the jailed shell): it may sign with SHA-1, as on Ubuntu, because some government services still require RSA-SHA1 signatures (Brazil's NFS-e, for example). The server's own services keep the policy.
+The system's crypto policy stays at its default. The one exception is the accounts' own code (PHP, apps, cron, the jailed shell): it may sign with SHA-1, as on Ubuntu, because some government services still require RSA-SHA1 signatures. The server's own services keep the policy.
 
 ## The panel
 

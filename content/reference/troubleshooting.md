@@ -1,5 +1,6 @@
 ---
 title: Troubleshooting
+seotitle: Troubleshooting sign-in, SSL, mail and updates
 description: Common problems and how to fix them.
 ---
 
@@ -48,7 +49,7 @@ The license isn't valid: see Server Configuration › License. Sites and mail ke
 
 ## An update failed
 
-The update rolled back by itself; the panel keeps running the previous version and the admins got a notification with the reason. Server Configuration › Update Preferences shows the last result. Automatic updates skip that version and wait for the next one; **Update Now** tries it again. Open a ticket with the time it happened.
+The update rolled back by itself; the panel keeps running the previous version and the admins got a notification with the reason. Server Configuration › Basic Setup shows the last result. Automatic updates skip that version and wait for the next one; **Update Now** tries it again. Open a ticket with the time it happened.
 
 ## Get help
 

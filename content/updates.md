@@ -7,22 +7,25 @@ A KyPanel server keeps itself up to date in two independent ways: KyPanel's own 
 
 ## KyPanel releases
 
-Settings: **Server Configuration › Update Preferences**.
+Settings: **Server Configuration › Basic Setup**.
 
 | Setting | |
 |---|---|
 | Channel | **Stable** (default) gets a release once it has run on beta. **Beta** gets each release first. |
-| Automatic | On by default. The server checks every 6 hours and installs new releases. Off: you get a notification and install with **Update now**. |
+| Automatic | On by default. New releases install by themselves between 00:00 and 02:00 server time, before the nightly backups and the operating system update; a release with a security fix installs as soon as it's found. An update also waits for a running backup, restore or transfer. Off: you get a notification and install with **Update now**. |
 
-Releases are numbered (0.2.0, 0.2.1); the same release, with the same package, moves from beta to stable. What's new in each one is in the [changelog](/changelog/) and shows in **Server Configuration › Update Preferences** before you install it. Which versions get fixes: [support policy](/support-policy/).
+Releases are numbered (0.2.0, 0.2.1); the same release, with the same package, moves from beta to stable. What's new in each one is in the [changelog](/changelog/) and shows in **Server Configuration › Basic Setup** before you install it. Which versions get fixes: [support policy](/support-policy/).
 
 Every release is signed by KyPanel; the server checks the signature and the package checksum before anything runs. An update:
 
-1. backs up the panel's binaries, its database and the service configurations;
-2. runs the installer of the new release (binaries, SELinux policy, web, mail and DNS configuration, webmail and phpMyAdmin);
-3. checks that the panel answers, and **rolls everything back** if it doesn't.
+1. prepares with the panel still running: package repositories, new packages, SELinux policy, the webmail and phpMyAdmin releases. If this part fails, nothing the panel runs on has changed and the update just doesn't happen;
+2. stops the panel and backs up its binaries, its database and the service configurations;
+3. installs the new release; mail, DNS, FTP and the databases restart only when the update changes their configuration or packages;
+4. checks that the panel answers, and **rolls everything back** if it doesn't.
 
-Sites and mail keep running during an update. The panel is unavailable for a few seconds while it restarts.
+While it runs, the panel shows an updating screen with the current step, and changes that would get in the way (another update, a system update, a server restore, starting or stopping services) wait until it ends. While the panel is stopped, its addresses on port 443 show the same screen, and the API answers `503` with `Retry-After`. Pages reload by themselves once the panel is back. How long an update takes depends on the server: the number of accounts, the services installed, disk and network speed. Sites keep running throughout.
+
+If an update fails, the previous version comes back and the administrators get a notification. The log of each update is in `/var/lib/kypanel-updates/` on the server.
 
 From the command line: `ky server update --check` shows whether an update is available and `ky server update` installs it. See [the CLI](/developers/cli/).
 

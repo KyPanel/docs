@@ -10,8 +10,8 @@ description: Brute force protection, firewall, two-factor authentication and sec
 - An **IP address** that keeps failing is **blocked at the firewall** for a while; repeat offenders are blocked longer.
 - An **account name** that keeps failing is **locked for the panel** (other services keep working), so a distributed attack can't guess a password either.
 - **Slow attacks** that stay under the window (a few tries every hour) are caught by a second count: 30 failures in 24 hours by default.
-- **Guessed email addresses:** 5 failed email logins (IMAP, POP3, SMTP, webmail) to addresses that don't exist on this server block the address. Only attackers try `sac@` or `financeiro@` when they don't exist.
-- **Email login countries** (off by default): list the countries your customers read their mail from, like `BR`. One failed email login from any other country blocks the address; a correct login from abroad still works, so travelers aren't locked out.
+- **Guessed email addresses:** 5 failed email logins (IMAP, POP3, SMTP, webmail) to addresses that don't exist on this server block the address. Only attackers try `sales@` or `billing@` when they don't exist.
+- **Email login countries** (off by default): list the countries your customers read their mail from, like `US` and `CA`. One failed email login from any other country blocks the address; a correct login from abroad still works, so travelers aren't locked out.
 - The thresholds and durations are adjustable.
 
 A device still configured with an old password counts like an attacker: after a server move or a password change, update every phone and computer, or its address gets blocked (unblock it under **Blocked**).
